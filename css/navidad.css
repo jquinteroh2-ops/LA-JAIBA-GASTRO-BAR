@@ -1,0 +1,157 @@
+/* ============================================================
+   NAVIDAD — temporada de fiestas
+   Todo vive bajo html.navidad, que js/navidad.js activa solo
+   del 28 de noviembre al 6 de enero. Fuera de esas fechas este
+   archivo no cambia nada.
+   ============================================================ */
+
+html.navidad {
+  --xmas-red: #d4283a;
+  --xmas-green: #1f8a52;
+  --xmas-gold: #f0c060;
+}
+
+/* ---------- NIEVE ---------- */
+#xmas-snow {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 150;
+}
+
+/* ---------- GUIRNALDA DE LUCES ---------- */
+.xmas-garland {
+  position: absolute; left: 0; right: 0; top: 100%;
+  height: 26px; pointer-events: none; overflow: hidden;
+  z-index: 1;
+}
+.xmas-garland.is-top { top: 0; position: absolute; z-index: 20; }
+.xmas-garland::before {           /* el cable */
+  content: ""; position: absolute; left: -2%; right: -2%; top: -14px; height: 24px;
+  border-bottom: 2px solid rgba(20, 40, 30, 0.9);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: none;
+}
+.xmas-garland ul {
+  list-style: none; margin: 0; padding: 0 1%;
+  display: flex; justify-content: space-between;
+  position: relative; height: 100%;
+}
+.xmas-garland li {
+  width: 9px; height: 14px; margin-top: 7px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: relative;
+  animation: xmasBlink 2.4s ease-in-out infinite;
+}
+.xmas-garland li::before {        /* el casquillo */
+  content: ""; position: absolute; top: -4px; left: 2px;
+  width: 5px; height: 5px; border-radius: 1px; background: #2c3a33;
+}
+.xmas-garland li:nth-child(4n+1) { background: var(--xmas-red);   color: var(--xmas-red); }
+.xmas-garland li:nth-child(4n+2) { background: var(--xmas-gold);  color: var(--xmas-gold);  animation-delay: .6s; }
+.xmas-garland li:nth-child(4n+3) { background: var(--xmas-green); color: var(--xmas-green); animation-delay: 1.2s; }
+.xmas-garland li:nth-child(4n+4) { background: #4fc3e8;           color: #4fc3e8;           animation-delay: 1.8s; }
+.xmas-garland li:nth-child(odd)  { margin-top: 9px; }
+
+@keyframes xmasBlink {
+  0%, 100% { opacity: 1;   box-shadow: 0 2px 12px 2px currentColor; }
+  50%      { opacity: .45; box-shadow: 0 0 0 0 currentColor; }
+}
+
+/* ---------- PORTADA ---------- */
+.xmas-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 18px; margin-bottom: 18px;
+  border: 1px solid rgba(240, 192, 96, 0.45);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(212, 40, 58, 0.28), rgba(31, 138, 82, 0.22));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #fff; font-family: 'Raleway', sans-serif; font-weight: 600;
+  font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+  animation: fadeUp 1s 0.1s both;
+}
+.xmas-badge i { color: var(--xmas-gold); }
+
+/* un toque rojo-dorado en el titular durante las fiestas */
+html.navidad .hero-headline em {
+  background: linear-gradient(135deg, var(--xmas-gold), #ffd98a 45%, var(--xmas-red));
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* botón principal con aire navideño */
+html.navidad #hero .btn-primary {
+  background: linear-gradient(135deg, var(--xmas-red), #a51c2b);
+  box-shadow: 0 8px 26px rgba(212, 40, 58, 0.35);
+}
+
+/* ---------- MÓVIL ---------- */
+@media (max-width: 600px) {
+  .xmas-garland li { width: 7px; height: 11px; }
+  .xmas-garland li:nth-child(n+19) { display: none; }
+  .xmas-badge { font-size: 0.68rem; letter-spacing: 1.5px; padding: 7px 14px; }
+}
+
+/* ---------- MOVIMIENTO REDUCIDO ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-garland li { animation: none; box-shadow: 0 0 8px 1px currentColor; }
+  .xmas-badge { animation: none; }
+}
+
+/* ============================================================
+   MÁS DECORACIÓN (v2)
+   ============================================================ */
+
+/* ---------- GORRO DE PAPÁ NOEL ---------- */
+.xmas-hat {
+  position: absolute; pointer-events: none; z-index: 6;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45));
+}
+.xmas-hat svg { display: block; width: 100%; height: auto; }
+.hero-logo .xmas-hat   { width: 46%; top: -20%; right: -8%; transform: rotate(22deg); }
+.menu-logo-wrap        { position: relative; }
+.menu-logo-wrap .xmas-hat { width: 30px; top: -14px; left: 20px; transform: rotate(20deg); }
+.whatsapp-float .xmas-hat { width: 34px; top: -17px; right: -6px; transform: rotate(24deg); }
+html.navidad .nav-logo { position: relative; }
+.nav-logo .xmas-hat    { width: 22px; top: -9px; left: 4px; transform: rotate(-18deg); }
+
+/* ---------- BOLAS COLGANDO EN LA PORTADA ---------- */
+.xmas-ornaments { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.xmas-ornament {
+  position: absolute; top: 0; width: 2px;
+  background: linear-gradient(180deg, rgba(240,192,96,0), rgba(240,192,96,0.7));
+  transform-origin: top center;
+  animation: xmasSwing 5s ease-in-out infinite alternate;
+}
+.xmas-ornament::before {          /* tapita dorada */
+  content: ""; position: absolute; bottom: -4px; left: 50%;
+  width: 10px; height: 7px; margin-left: -5px; border-radius: 2px;
+  background: linear-gradient(180deg, #ffe3a0, #b8862a);
+}
+.xmas-ornament::after {           /* la bola */
+  content: ""; position: absolute; top: 100%; left: 50%;
+  width: var(--s, 38px); height: var(--s, 38px);
+  margin-left: calc(var(--s, 38px) / -2); margin-top: 2px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 30%, rgba(255,255,255,0.85) 0 6%, rgba(255,255,255,0) 26%),
+    radial-gradient(circle at 50% 50%, var(--c, #d4283a) 0 55%, color-mix(in srgb, var(--c, #d4283a) 55%, #000) 100%);
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--c, #d4283a) 50%, transparent);
+}
+@keyframes xmasSwing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+/* ---------- ETIQUETAS DE SECCIÓN CON ACEBO ---------- */
+.xmas-holly { color: var(--xmas-red); font-size: 0.95rem; letter-spacing: 0; }
+.xmas-holly + .xmas-holly { color: var(--xmas-green); margin-left: -8px; }
+
+/* ---------- CINTA (TICKER) ---------- */
+.ticker-item.xmas-tick { color: var(--xmas-gold); }
+.ticker-item.xmas-tick .dot { color: var(--xmas-red); }
+
+@media (max-width: 900px) {
+  .xmas-ornament:nth-child(n+3) { display: none; }   /* solo 2 bolas en móvil */
+}
+@media (max-width: 600px) {
+  .whatsapp-float .xmas-hat { width: 30px; top: -15px; }
+  .nav-logo .xmas-hat { width: 18px; top: -7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-ornament { animation: none; }
+}
