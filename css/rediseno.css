@@ -1,0 +1,145 @@
+/* ============================================================
+   REDISEÑO dic-2026 — se carga después de styles.css
+   Portada con foto, historia con foto del equipo y
+   destacados con fotos reales de los platos.
+   ============================================================ */
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- PORTADA ---------- */
+.hero-photo {
+  position: absolute; inset: 0; z-index: 1;
+  background: url("../img/web/hero-langostino.jpg") center 40% / cover no-repeat;
+  transform: scale(1.06);
+  animation: heroZoom 18s ease-out forwards;
+}
+.hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 65% at 50% 48%, rgba(5,16,32,0.55) 0%, rgba(5,16,32,0.88) 70%),
+    linear-gradient(180deg, rgba(5,16,32,0.7) 0%, rgba(5,16,32,0.25) 35%, rgba(10,22,40,0.95) 100%);
+}
+@keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+#hero .hero-ocean { z-index: 2; opacity: 0.55; }
+#hero .hero-content { padding-top: 110px; padding-bottom: 110px; max-width: 900px; }
+
+.hero-logo-img { width: clamp(150px, 16vw, 210px); }
+
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 6.2vw, 5rem);
+  line-height: 1.05;
+  color: #fff;
+  margin-top: 22px;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.55);
+  animation: fadeUp 1s 0.4s both;
+}
+.hero-headline em {
+  font-style: italic; font-weight: 700;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--coral-light));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#hero .hero-subtitle {
+  font-family: 'Raleway', sans-serif; font-style: normal;
+  font-size: clamp(0.98rem, 1.6vw, 1.15rem);
+  color: rgba(245,237,224,0.88);
+  margin: 22px auto 38px; max-width: 560px; line-height: 1.7;
+}
+#hero .btn-secondary {
+  background: rgba(10,22,40,0.45);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.scroll-indicator { bottom: 28px; }
+@media (max-height: 760px), (max-width: 600px) {
+  .scroll-indicator { display: none; }
+}
+
+/* ---------- NUESTRA HISTORIA ---------- */
+#about .about-grid { grid-template-columns: 1.05fr 1fr; gap: 70px; }
+.about-photo {
+  position: relative; margin: 0;
+  border-radius: 18px; overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 0 1px rgba(240,192,96,0.25);
+  aspect-ratio: 4 / 4.4;
+}
+.about-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.8s ease;
+}
+.about-photo:hover img { transform: scale(1.04); }
+.about-photo figcaption {
+  position: absolute; left: 18px; bottom: 18px;
+  background: rgba(10,22,40,0.78);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: var(--cream); font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600;
+  padding: 10px 16px; border-radius: 999px;
+  border: 1px solid rgba(240,192,96,0.35);
+}
+.about-photo figcaption i { color: var(--coral-light); margin-right: 6px; }
+.about-visual::before {
+  content: ""; position: absolute; inset: -18px 18px 18px -18px;
+  border: 2px solid rgba(200,151,42,0.35); border-radius: 22px; z-index: -1;
+}
+.stat-card { border-radius: 12px; }
+
+/* ---------- DESTACADOS ---------- */
+#specials { background: linear-gradient(180deg, var(--ocean-deep) 0%, #0b1f3a 100%); }
+.specials-header .section-subtitle { margin-top: 10px; }
+.specials-grid { align-items: stretch; perspective: 1200px; }
+.special-card {
+  padding: 0; text-align: left; border-radius: 18px;
+  display: flex; flex-direction: column;
+  background: #0d203b;
+  border: 1px solid rgba(26,179,212,0.18);
+  transform-style: preserve-3d;
+}
+.special-card.featured {
+  background: #13243a;
+  border-color: rgba(240,192,96,0.7);
+  box-shadow: 0 0 0 1px rgba(240,192,96,0.25), 0 30px 60px rgba(0,0,0,0.35);
+}
+.special-photo {
+  position: relative; aspect-ratio: 5 / 4; overflow: hidden;
+}
+.special-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.7s ease;
+}
+.special-photo::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 45%;
+  background: linear-gradient(180deg, transparent, #0d203b);
+}
+.special-card.featured .special-photo::after { background: linear-gradient(180deg, transparent, #13243a); }
+.special-card:hover .special-photo img { transform: scale(1.07); }
+.special-body { padding: 6px 26px 28px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 2; }
+.special-name { font-size: 1.45rem; margin-bottom: 8px; }
+.special-desc { flex: 1; }
+.special-price { font-size: 2.2rem; line-height: 1; }
+.special-badge {
+  z-index: 3; top: 14px; right: 14px;
+  clip-path: none; border-radius: 999px; padding: 7px 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+.specials-cta { text-align: center; margin-top: 50px; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  #about .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-photo { aspect-ratio: 4 / 3; }
+  .about-visual::before { display: none; }
+  .specials-grid { max-width: 480px; margin: 0 auto; }
+}
+@media (max-width: 600px) {
+  #hero .hero-content { padding-top: 96px; padding-bottom: 70px; }
+  .hero-headline { margin-top: 16px; }
+  .special-body { padding: 4px 20px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo { animation: none; transform: none; }
+}

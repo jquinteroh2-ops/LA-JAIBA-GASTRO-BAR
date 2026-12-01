@@ -15,12 +15,9 @@
 <meta name="twitter:title" content="La Jaiba Gastrobar | Tradición Marina con el Mejor Sazón">
 <meta name="twitter:description" content="La mejor cocina marina de Cartagena. Mariscos frescos, paellas, cocteles artesanales y más.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,600&family=Bebas+Neue&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link rel="" href="=7">
-<!-- MANTENIMIENTO: animaciones desactivadas. Borra esta linea para reactivarlas. -->
-<link rel="" href="">
-<!-- MANTENIMIENTO: botones sin funcionalidad. Borra esta linea para reactivarlos. -->
-<script src="js/mantenimiento.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="css/rediseno.css?v=1">
 </head>
 <body>
 
@@ -44,6 +41,7 @@
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg"></div>
+  <div class="hero-photo" aria-hidden="true"></div>
   <div class="hero-ocean">
     <div class="ocean-wave"></div>
     <div class="ocean-wave"></div>
@@ -54,14 +52,12 @@
     <div class="hero-logo">
       <img src="img/logo.png" alt="La Jaiba Gastrobar" class="hero-logo-img">
     </div>
-    <h1 class="hero-title">
-      <span class="la">LA</span>
-      <span class="jaiba">JAIBA</span>
-      <span class="gastrobar">GASTROBAR</span>
+    <h1 class="hero-headline">
+      <span class="sr-only">La Jaiba Gastrobar: </span>Tradición marina<br><em>con el mejor sazón</em>
     </h1>
     <p class="hero-subtitle">
-      Sabor, frescura y mucha costa en el corazón<br>
-      <em>Tradición marina con el mejor sazón</em>
+      Cazuelas, paellas, mariscos frescos y cócteles tropicales.<br>
+      Sabor, frescura y mucha costa en el corazón.
     </p>
     <div class="hero-btns">
       <a href="#menu" class="btn-primary"><i class="fa-solid fa-utensils"></i> Ver Menú</a>
@@ -93,7 +89,13 @@
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="about-grid about-grid--single">
+  <div class="about-grid">
+    <div class="about-visual reveal-left">
+      <figure class="about-photo">
+        <img src="img/web/equipo.jpg" alt="El equipo de La Jaiba Gastrobar en el restaurante" loading="lazy" width="1100" height="619">
+        <figcaption><i class="fa-solid fa-heart"></i> La familia La Jaiba</figcaption>
+      </figure>
+    </div>
     <div class="reveal-right">
       <div class="section-label">Nuestra Historia</div>
       <h2 class="section-title">El sabor del <em>océano</em> en cada plato</h2>
@@ -113,14 +115,56 @@
           <div class="lbl">Coctelería todo el día</div>
         </div>
         <div class="stat-card reveal">
-          <div class="val">100%</div>
-          <div class="lbl">Mariscos frescos</div>
+          <div class="val"><i class="fa-solid fa-shrimp"></i></div>
+          <div class="lbl">Mariscos frescos cada día</div>
         </div>
         <div class="stat-card reveal">
           <div class="val"><i class="fa-solid fa-umbrella-beach"></i></div>
           <div class="lbl">Ambiente costeño</div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section id="specials">
+  <div class="specials-content">
+    <div class="specials-header reveal">
+      <div class="section-label" style="justify-content:center;">Lo Más Pedido</div>
+      <h2 class="section-title">Nuestros <em>Destacados</em></h2>
+      <p class="section-subtitle">Los platos que nos piden una y otra vez</p>
+    </div>
+    <div class="specials-grid">
+      <article class="special-card reveal">
+        <div class="special-photo"><img src="img/web/paella.jpg" alt="Paella de mariscos con langostinos y mejillones" loading="lazy" width="1000" height="800"></div>
+        <div class="special-body">
+          <h3 class="special-name">Paella de Mariscos</h3>
+          <p class="special-desc">Arroz con langostino, mejillones, camarón y otras delicias del mar. Para compartir en buena compañía.</p>
+          <div class="special-price">$75.000 <span>/ 2 personas</span></div>
+        </div>
+      </article>
+      <article class="special-card featured reveal">
+        <div class="special-badge"><i class="fa-solid fa-star"></i> ESTRELLA</div>
+        <div class="special-photo"><img src="img/web/cazuela.jpg" alt="Cazuela de jaiba con arroz de coco y patacón" loading="lazy" width="1000" height="800"></div>
+        <div class="special-body">
+          <h3 class="special-name">Cazuela de Jaiba</h3>
+          <p class="special-desc">Nuestra especialidad insignia. Cazuela humeante de jaiba con arroz de coco y patacón. Un sabor único e inigualable.</p>
+          <div class="special-price">$29.900</div>
+        </div>
+      </article>
+      <article class="special-card reveal">
+        <div class="special-badge casa"><i class="fa-solid fa-house"></i> DE LA CASA</div>
+        <div class="special-photo"><img src="img/web/langostino.jpg" alt="Langostinos gratinados con arroz de coco y patacón" loading="lazy" width="1000" height="800"></div>
+        <div class="special-body">
+          <h3 class="special-name">Langostino Gratinado</h3>
+          <p class="special-desc">Langostinos frescos gratinados con queso fundido y hierbas aromáticas, con arroz de coco y patacón.</p>
+          <div class="special-price">$65.000</div>
+        </div>
+      </article>
+    </div>
+    <div class="specials-cta reveal">
+      <a href="menu/la-jaiba-menu.pdf" target="_blank" rel="noopener" class="btn-primary"><i class="fa-solid fa-book-open"></i> Ver la carta completa</a>
     </div>
   </div>
 </section>
@@ -224,22 +268,22 @@
       <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass"></i></div>
     </div>
     <div class="gallery-item" data-cat="ambiente" data-title="Nuestras Mesas" data-sub="Espacios listos para recibirte" onclick="openLightbox(this)">
-      <img src="img/mesas.jpg" alt="Mesas y salón La Jaiba Gastrobar" loading="lazy">
+      <img src="img/web/mesas.jpg" alt="Mesas y salón La Jaiba Gastrobar" loading="lazy">
       <div class="gallery-overlay"><span>Nuestras Mesas</span><span class="gallery-sub">Espacios listos para recibirte</span></div>
       <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass"></i></div>
     </div>
     <div class="gallery-item" data-cat="ambiente" data-title="Zona vip 1" data-sub="Comodidad y estilo para tus eventos" onclick="openLightbox(this)">
-      <img src="img/salon2.jpg.jpg" alt="Zona VIP 1 La Jaiba Gastrobar" loading="lazy">
+      <img src="img/web/salon2.jpg" alt="Zona VIP 1 La Jaiba Gastrobar" loading="lazy">
       <div class="gallery-overlay"><span>Zona VIP 1</span><span class="gallery-sub">Comodidad y estilo para tus eventos</span></div>
       <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass"></i></div>
     </div>
     <div class="gallery-item" data-cat="ambiente" data-title="Sala VIP 2" data-sub="Comodidad y estilo para tus eventos" onclick="openLightbox(this)">
-      <img src="img/vip2a.jpg.jpeg" alt="Sala VIP 2 La Jaiba Gastrobar" loading="lazy">
+      <img src="img/web/vip2.jpg" alt="Sala VIP 2 La Jaiba Gastrobar" loading="lazy">
       <div class="gallery-overlay"><span>Sala VIP 2</span><span class="gallery-sub">Comodidad y estilo para tus eventos</span></div>
       <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass"></i></div>
     </div>
     <div class="gallery-item" data-cat="ambiente" data-title="Mesa para 6" data-sub="Disfruta en familia" onclick="openLightbox(this)">
-      <img src="img/mesa6.jpg.jpg" alt="Mesa para 6 La Jaiba Gastrobar" loading="lazy">
+      <img src="img/web/mesa6.jpg" alt="Mesa para 6 La Jaiba Gastrobar" loading="lazy">
       <div class="gallery-overlay"><span>Mesa para 6</span><span class="gallery-sub">Disfruta en familia</span></div>
       <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass"></i></div>
     </div>
@@ -251,38 +295,6 @@
       <p>Síguenos en Instagram para ver nuestros platos, cocteles y ambiente cada día</p>
     </div>
     <a href="https://instagram.com/lajaiba_gastrobar" target="_blank" rel="noopener" class="ig-follow-btn"><i class="fa-brands fa-instagram"></i> @lajaiba_gastrobar</a>
-  </div>
-</section>
-
-<!-- SPECIALS -->
-<section id="specials">
-  <div class="specials-content">
-    <div class="specials-header reveal">
-      <div class="section-label" style="justify-content:center;">Lo Más Pedido</div>
-      <h2 class="section-title">Nuestros <em>Destacados</em></h2>
-    </div>
-    <div class="specials-grid">
-      <div class="special-card reveal">
-        <span class="special-icon"><i class="fa-solid fa-bowl-rice"></i></span>
-        <div class="special-name">Paella de Mariscos</div>
-        <div class="special-desc">Arroz con langostino, mejillones, camarón y otras delicias del mar. Para compartir en buena compañía.</div>
-        <div class="special-price">$75.000 <span>/ 2 personas</span></div>
-      </div>
-      <div class="special-card featured reveal">
-        <div class="special-badge"><i class="fa-solid fa-star"></i> ESTRELLA</div>
-        <span class="special-icon"><i class="fa-solid fa-bowl-food"></i></span>
-        <div class="special-name">Cazuela de Jaiba</div>
-        <div class="special-desc">Nuestra especialidad insignia. Cazuela humeante de jaiba con arroz de coco y patacón. Un sabor único e inigualable.</div>
-        <div class="special-price">$29.900</div>
-      </div>
-      <div class="special-card reveal">
-        <div class="special-badge casa"><i class="fa-solid fa-house"></i> DE LA CASA</div>
-        <span class="special-icon"><i class="fa-solid fa-shrimp"></i></span>
-        <div class="special-name">Langostino Gratinado</div>
-        <div class="special-desc">Langostinos frescos gratinados con queso fundido y hierbas aromáticas. Acompañados de arroz con coco y patacón. Sabor del mar en su máxima expresión.</div>
-        <div class="special-price">$65.000</div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -523,14 +535,14 @@
 
         <div id="vip-zone-1">
           <div style="margin:16px 0;border-radius:4px;overflow:hidden;border:1px solid rgba(200,151,42,0.3);">
-            <img src="img/salon2.jpg.jpg" alt="Zona VIP 1" style="width:100%;height:190px;object-fit:cover;display:block;">
+            <img src="img/web/salon2.jpg" alt="Zona VIP 1" style="width:100%;height:190px;object-fit:cover;display:block;">
           </div>
           <p style="color:var(--sand);font-size:0.88rem;margin-bottom:16px;">Espacio con mesas y sillas de madera, ideal para grupos y eventos privados con todo el ambiente costeño.</p>
         </div>
 
         <div id="vip-zone-2" class="hidden">
           <div style="margin:16px 0;border-radius:4px;overflow:hidden;border:1px solid rgba(200,151,42,0.3);">
-            <img src="img/vip2a.jpg.jpeg" alt="Sala VIP 2" style="width:100%;height:190px;object-fit:cover;display:block;">
+            <img src="img/web/vip2.jpg" alt="Sala VIP 2" style="width:100%;height:190px;object-fit:cover;display:block;">
           </div>
           <p style="color:var(--sand);font-size:0.88rem;margin-bottom:16px;">Sala con sofás confortables y ambientación exclusiva, perfecta para ocasiones especiales e íntimas.</p>
         </div>
